@@ -33,7 +33,6 @@ export const createSnippit = async (prevstate:{message:string},formData:FormData
 
         await prisma.snippet.create({data:{title,code}});
 
-        revalidatePath('/');
       } catch (error) {
         if(error instanceof Error)
         {
@@ -42,5 +41,6 @@ export const createSnippit = async (prevstate:{message:string},formData:FormData
             return {message:"something went worng"};
         }
       }
+      revalidatePath("/");
       redirect('/');
 }

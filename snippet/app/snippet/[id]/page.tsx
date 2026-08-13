@@ -60,3 +60,11 @@ async function customSnippit({params}:{params:Promise<{id:string}>;}) {
 }
 
 export default customSnippit
+
+export async function generateStaticParams() {
+  const snippts = await prisma.snippet.findMany();
+
+  snippts.map((snippit) => {
+    return {id:snippit.id}
+  })
+}
